@@ -28,6 +28,7 @@ local CVAR_PERFORMANCE = {
     holohud2_r_aberration           = "1",
     holohud2_draw_expensivedigits   = "1",
     holohud2_draw_graphquality      = "1",
+    holohud2_draw_roundedpanels     = "0",
     holohud2_r_pp                   = "1"
 }
 
@@ -73,7 +74,7 @@ hook.Add( "PopulateToolMenu", "holohud2", function()
 
         panel:ToolPresets( "holohud2_access",  CVAR_ACCESSIBILITY )
 
-        panel:NumSlider( "#holohud2.parameter.scale", "holohud2_scale", 0.01, 3, 1 )
+        panel:NumSlider( "#holohud2.parameter.scale", "holohud2_scale", 0.01, 3, 2 )
         panel:CheckBox( "#holohud2.accessibility.nosuit", "holohud2_nosuit" )
         panel:CheckBox( "#holohud2.accessibility.quickinfo_hideonads", "holohud2_quickinfo_hideonads" )
         panel:CheckBox( "#holohud2.accessibility.panel_lerp", "holohud2_draw_smoothpaneltransforms" )
@@ -123,6 +124,8 @@ hook.Add( "PopulateToolMenu", "holohud2", function()
         panel:NumSlider( "#holohud2.accessibility.shortnumbers_decimals", "holohud2_shortnumbers_decimals", 0, 5, 0 )
 
         panel:ControlHelp( "\n\n" .. language.GetPhrase( "holohud2.accessibility.header5" ) )
+        panel:CheckBox( "#holohud2.Accessibility.invcancel", "holohud2_weaponselection_invcancel" )
+
         panel:NumSlider( "#holohud2.accessibility.aberrationdist", "holohud2_r_aberrationdist", 1, 16, 0 )
         panel:ControlHelp( "#holohud2.accessibility.aberrationdist.helptext" )
 
@@ -166,6 +169,7 @@ hook.Add( "PopulateToolMenu", "holohud2", function()
         panel:CheckBox( "#holohud2.performance.aberration", "holohud2_r_aberration" )
         panel:CheckBox( "#holohud2.performance.expensivedigits", "holohud2_draw_expensivedigits" )
         panel:NumSlider( "#holohud2.performance.graphquality", "holohud2_draw_graphquality", 0, 1, 2 )
+        panel:CheckBox( "#holohud2.performance.roundedpanels", "holohud2_draw_roundedpanels" )
 
         panel:CheckBox( "#holohud2.performance.pp", "holohud2_r_pp" )
         panel:ControlHelp( "#holohud2.performance.pp.helptext" )
@@ -199,6 +203,7 @@ presets.Add( "holohud2_quality", "Classic", {
     holohud2_r_aberration           = "1",
     holohud2_draw_expensivedigits   = "1",
     holohud2_draw_graphquality      = "1",
+    holohud2_draw_roundedpanels     = "0",
     holohud2_r_pp                   = "1"
 } )
 
@@ -209,6 +214,7 @@ presets.Add( "holohud2_quality", "Basic", {
     holohud2_r_aberration           = "0",
     holohud2_draw_expensivedigits   = "1",
     holohud2_draw_graphquality      = "1",
+    holohud2_draw_roundedpanels     = "0",
     holohud2_r_pp                   = "1"
 } )
 
@@ -219,6 +225,7 @@ presets.Add( "holohud2_quality", "Budget", {
     holohud2_r_aberration           = "0",
     holohud2_draw_expensivedigits   = "0",
     holohud2_draw_graphquality      = "0.9",
+    holohud2_draw_roundedpanels     = "0",
     holohud2_r_pp                   = "1"
 } )
 
@@ -229,5 +236,6 @@ presets.Add( "holohud2_quality", "Potato",{
     holohud2_r_aberration           = "0",
     holohud2_draw_expensivedigits   = "0",
     holohud2_draw_graphquality      = "0.8",
+    holohud2_draw_roundedpanels     = "0",
     holohud2_r_pp                   = "0"
 } )

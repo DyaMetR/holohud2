@@ -1,6 +1,7 @@
 local math = math
 local render = render
 local surface = surface
+local draw = draw
 local Lerp = Lerp
 local FrameTime = FrameTime
 local scale_Get = HOLOHUD2.scale.Get
@@ -9,6 +10,9 @@ local BlurRect = HOLOHUD2.render.BlurRect
 local offset = HOLOHUD2.offset
 
 local lerp = CreateClientConVar( "holohud2_draw_smoothpaneltransforms", 1, true, false, "Makes panels use linear interpolation to change position or size.", 0, 1 )
+local rounded = CreateClientConVar( "holohud2_draw_roundedpanels", 0, true, false, "Makes panels have rounded corners (not properly applied to blurred backgrounds).", 0, 1 )
+
+local CORNER_RADIUS = 2
 
 local COMPONENT = {
     visible         = true,
@@ -176,8 +180,16 @@ function COMPONENT:PaintFrame( x, y )
 
         end
 
-        surface.SetDrawColor( self.color.r, self.color.g, self.color.b, self.color.a )
-        surface.DrawRect( x, y, w, h )
+        if not rounded:GetBool() then
+
+            surface.SetDrawColor( self.color.r, self.color.g, self.color.b, self.color.a )
+            surface.DrawRect( x, y, w, h )
+
+        else
+
+            draw.RoundedBox( CORNER_RADIUS * scale_Get(), x, y, w, h, self.color )
+
+        end
 
     end
 

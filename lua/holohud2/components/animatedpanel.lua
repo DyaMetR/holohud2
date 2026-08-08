@@ -1,7 +1,9 @@
 local math = math
 local render = render
 local surface = surface
+local draw = draw
 local FrameTime = FrameTime
+local scale_Get = HOLOHUD2.scale.Get
 local StartAlphaMultiplier = HOLOHUD2.render.StartAlphaMultiplier
 local EndAlphaMultiplier = HOLOHUD2.render.EndAlphaMultiplier
 local BlurRect = HOLOHUD2.render.BlurRect
@@ -16,7 +18,10 @@ local GROWDIRECTION_UP                  = HOLOHUD2.GROWDIRECTION_UP
 local BaseClass = HOLOHUD2.component.Get( "Panel" )
 
 local pp = GetConVar( "holohud2_r_pp" )
+local rounded = GetConVar( "holohud2_draw_roundedpanels" )
 local offset = HOLOHUD2.offset
+
+local CORNER_RADIUS = 2
 
 local PANELANIMATIONS = {}
 local animations = {}
@@ -118,7 +123,7 @@ function COMPONENT:SetPos( x, y )
 
     self._x0, self._y0, self._x1, self._y1 = self.x, self.y, self.w, self.h
 
-    local scale = HOLOHUD2.scale.Get()
+    local scale = scale_Get()
     self._x = math.Round( self._x0 * scale )
     self._y = math.Round( self._y0 * scale )
     self._w = math.Round( ( self._x0 + self._x1 ) * scale ) - self._x
@@ -200,8 +205,16 @@ function COMPONENT:PaintFrame( x, y )
 
         end
 
-        surface.SetDrawColor( self.color.r, self.color.g, self.color.b, self.color.a )
-        surface.DrawRect( x, y, w, h )
+        if not rounded:GetBool() then
+
+            surface.SetDrawColor( self.color.r, self.color.g, self.color.b, self.color.a )
+            surface.DrawRect( x, y, w, h )
+
+        else
+
+            draw.RoundedBox( CORNER_RADIUS * scale_Get(), x, y, w, h, self.color )
+
+        end
 
     end
 

@@ -5,8 +5,6 @@ HOLOHUD2.AddCSLuaFile( "zoom/hudzoomdistance.lua" )
 
 if SERVER then return end
 
--- FIXME: when changing resolutions it gets decentered
-
 local LocalPlayer = LocalPlayer
 local EyePos = EyePos
 local EyeAngles = EyeAngles
@@ -842,11 +840,13 @@ function ELEMENT:OnScreenSizeChanged()
     elevation_panel_right:InvalidateLayout()
     hudelevation_right:InvalidateLayout()
 
-    zoom_panel:PerformLayout( true )
+    zoom_panel:InvalidateLayout()
     hudzoom:InvalidateLayout()
 
-    distance_panel:PerformLayout( true )
+    distance_panel:InvalidateLayout()
     hudzoomdistance:InvalidateLayout()
+
+    self:OnSettingsChanged( HOLOHUD2.settings.Get( "zoom" ) )
 
 end
 

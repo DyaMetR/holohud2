@@ -14,6 +14,7 @@ local EndAlphaMultiplier = HOLOHUD2.render.EndAlphaMultiplier
 local GetMinimumGlow = HOLOHUD2.render.GetMinimumGlow
 
 local hud_fastswitch = GetConVar( "hud_fastswitch" )
+local invcancel = CreateClientConVar( "holohud2_weaponselection_invcancel", 1, true, false, "Whether the right mouse button should close the weapon selector without choosing a weapon.", 0, 1 )
 
 local WEAPON_PHYSGUN = "weapon_physgun"
 local IN_INVNEXT, IN_INVPREV, IN_SLOT, IN_SELECT, IN_CANCEL = "invnext", "invprev", "slot", "+attack", "+attack2"
@@ -629,7 +630,7 @@ function ELEMENT:CycleSlot( slot )
 
 end
 
-UnintrusiveBindPress.add( "holohud2", function( ply, bind, pressed, code )
+UnintrusiveBindPress.add( "holohud2_weaponselection", function( ply, bind, pressed, code )
 
     if not HOLOHUD2.IsEnabled() or not HOLOHUD2.IsVisible() or not ELEMENT:IsVisible() then return end
     if hud_fastswitch:GetBool() then return end
@@ -678,7 +679,7 @@ UnintrusiveBindPress.add( "holohud2", function( ply, bind, pressed, code )
     if time < CurTime() then return end
 
     -- select
-    if bind == IN_SELECT then
+    if bind == IN_SELECT or (bind == IN_CANCEL and not invcancel:GetBool()) then
 
         local class = hudweaponselection.weapons[ hudweaponselection.slot ] and hudweaponselection.weapons[ hudweaponselection.slot ][ hudweaponselection.pos ] and hudweaponselection.weapons[ hudweaponselection.slot ][ hudweaponselection.pos ].class
 
@@ -697,7 +698,7 @@ UnintrusiveBindPress.add( "holohud2", function( ply, bind, pressed, code )
     end
 
     -- cancel
-    if bind == IN_CANCEL then
+    if bind == IN_CANCEL and invcancel:GetBool() then
 
         localplayer:EmitSound( cancel_sound, nil, cancel_pitch, volume, CHAN_WEAPON )
         time = 0
