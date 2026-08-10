@@ -115,7 +115,7 @@ local ELEMENT = {
             } }
         } },
 
-        { category = "#holohud2.compass.angle_panel", parameters = {
+        { category = "#holohud2.compass.category.angle_panel", parameters = {
             { id = "gauge" },
             { id = "gauge_pos", parameters = {
                 { id = "gauge_dock" },

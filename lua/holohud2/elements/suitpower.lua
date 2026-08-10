@@ -60,7 +60,7 @@ local ELEMENT = {
         powerbar_guide          = { name = "#holohud2.parameter.guide", type = HOLOHUD2.PARAM_BOOL, value = true },
         powerbar_guide_inverted = { name = "#holohud2.parameter.inverted", type = HOLOHUD2.PARAM_BOOL, value = true },
 
-        icontray                = { name = "#holohud2.suitpower.icon_tray", type = HOLOHUD2.PARAM_BOOL, value = false, helptext = "#holohud2.suitpower.icon_tray_helptext" },
+        icontray                = { name = "#holohud2.suitpower.icon_tray", type = HOLOHUD2.PARAM_BOOL, value = false, helptext = "#holohud2.suitpower.icon_tray.helptext" },
         icontray_pos            = { name = "#holohud2.parameter.pos", type = HOLOHUD2.PARAM_VECTOR, value = { x = 104, y = 10 } },
         icontray_margin         = { name = "#holohud2.parameter.margin", type = HOLOHUD2.PARAM_NUMBER, value = 6, min = 0 },
         icontray_direction      = { name = "#holohud2.parameter.direction", type = HOLOHUD2.PARAM_DIRECTION, value = HOLOHUD2.DIRECTION_LEFT },
