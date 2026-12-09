@@ -846,7 +846,10 @@ function ELEMENT:OnScreenSizeChanged()
     distance_panel:InvalidateLayout()
     hudzoomdistance:InvalidateLayout()
 
-    self:OnSettingsChanged( HOLOHUD2.settings.Get( "zoom" ) )
+    -- HACK: this is a blind safe-guard because I can't seem to properly replicate this bug.
+    -- some addons trigger OnScreenSizeChanged too early and it errors out for some people
+    -- hopefully this can make the errors go away while I look for a better solution.
+    timer.Simple(1, function() self:OnSettingsChanged( HOLOHUD2.settings.Get( "zoom" ) ) end)
 
 end
 
